@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightcove 動的読み込みデモ</title>
+<style>
+  body { font-family: sans-serif; margin: 24px; }
+  .video-wrap { position: relative; width: 640px; max-width: 100%; aspect-ratio: 16/9; cursor: pointer; background: #000; }
+  .video-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play-btn { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px;
+    background: rgba(0,0,0,.6); border-radius: 50%; }
+  .play-btn::after { content: ""; position: absolute; top: 24px; left: 30px;
+    border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #fff; }
+  .video-wrap iframe { width: 100%; height: 100%; border: 0; }
+  .note { color: #555; font-size: 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <h1>動的読み込みデモ（ポスター画像クリックで再生）</h1>
+  <p class="note">ページを開いた時点ではポスター画像のみ。クリックで初めてプレーヤーを読み込みます。<br>
+  ブラウザの開発者ツール（Networkタブ）で、クリック前後の読み込み差を確認できます。</p>
+
+  <div class="video-wrap" id="videoWrap">
+    <img src="https://cf-images.ap-northeast-1.prod.boltdns.net/v1/jit/5778310480001/3327aa0d-8b33-40f8-9d17-22df0f3ac86d/main/1280x720/9s530ms/match/image.jpg" alt="動画サムネイル">
+    <span class="play-btn"></span>
+  </div>
+
+  <script>
+    var playerData = {
+      accountId: '5778310480001',
+      playerId:  'default',
+      videoId:   '1866308480983670592'
+    };
+    document.getElementById('videoWrap').addEventListener('click', function loadPlayer() {
+      var src = 'https://players.brightcove.net/' + playerData.accountId +
+                '/' + playerData.playerId + '_default/index.html?videoId=' + playerData.videoId;
+      var iframe = document.createElement('iframe');
+      iframe.setAttribute('allow', 'encrypted-media; fullscreen');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.src = src;
+      this.innerHTML = '';
+      this.appendChild(iframe);
+      this.removeEventListener('click', loadPlayer);
+    }, { once: true });
+  </script>
+</body>
+</html>
